@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ricaroka Hotel — Sito Ufficiale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --c1: #1B5E7B; --c2: #E8A045; --c3: #F5F2EC; --c4: #2A7A9A;
+    --muted: #7A6E5E;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--c3); color: var(--c1); overflow-x: hidden; }
+
+  /* Badge */
+  .demo-badge {
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    background: var(--c2); color: #fff; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 22px 56px; display: flex; justify-content: space-between;
+    align-items: center; transition: all .4s ease;
+  }
+  nav.scrolled {
+    background: rgba(253,250,244,.97); padding: 14px 56px;
+    box-shadow: 0 2px 28px rgba(0,0,0,.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif; font-size: 21px;
+    color: #fff; text-decoration: none; transition: color .3s;
+  }
+  .nav-logo em { font-style: italic; color: #F5C89A; }
+  nav.scrolled .nav-logo { color: var(--c1); }
+  nav.scrolled .nav-logo em { color: var(--c2); }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,.8); text-decoration: none;
+    font-size: 13px; letter-spacing: .03em; transition: color .3s;
+  }
+  nav.scrolled .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--c2); }
+  .nav-cta {
+    background: var(--c2); color: #fff; border: none;
+    font-family: 'Nunito Sans', sans-serif; font-size: 13px; font-weight: 700;
+    padding: 11px 24px; border-radius: 30px; cursor: pointer;
+    text-decoration: none; transition: all .3s;
+  }
+  .nav-cta:hover { opacity: .85; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+
+  /* Hero */
+  .hero { height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; }
+  .hero-bg {
+    position: absolute; inset: -10%;
+    background-image: url('https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=1920&q=80');
+    background-size: cover; background-position: center; will-change: transform;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.4) 55%, rgba(0,0,0,.15) 100%);
+  }
+  .hero-content { position: relative; padding: 0 56px; color: #fff; max-width: 680px; }
+  .hero-tag {
+    display: inline-block; background: rgba(255,255,255,.12);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px; padding: 8px 20px; font-size: 12px;
+    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 28px;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(52px, 7.5vw, 96px);
+    font-weight: 300; line-height: 1; margin-bottom: 18px;
+    opacity: 0; animation: fadeUp 1s .5s forwards;
+  }
+  .hero-title em { font-style: italic; color: #F5C89A; display: block; }
+  .hero-slogan {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(17px, 2.2vw, 26px); color: rgba(255,255,255,.65);
+    margin-bottom: 44px; opacity: 0; animation: fadeUp .9s .75s forwards;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; opacity: 0; animation: fadeUp .9s .95s forwards; }
+  .btn-primary {
+    background: var(--c2); color: #fff; border: none;
+    font-family: 'Nunito Sans', sans-serif; font-size: 14px; font-weight: 700;
+    padding: 15px 34px; border-radius: 32px; cursor: pointer;
+    text-decoration: none; display: inline-block; transition: all .3s;
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.3); }
+  .btn-ghost { color: rgba(255,255,255,.8); font-size: 14px; text-decoration: none; transition: color .3s; }
+  .btn-ghost:hover { color: #fff; }
+
+  /* Strip */
+  .strip { background: var(--c4); display: flex; justify-content: center; flex-wrap: wrap; }
+  .strip-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,.9); font-size: 13px;
+    padding: 16px 28px; border-right: 1px solid rgba(255,255,255,.12);
+    transition: background .3s;
+  }
+  .strip-item:last-child { border-right: none; }
+  .strip-item:hover { background: rgba(255,255,255,.08); }
+
+  /* Shared */
+  .lbl { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--c2); font-weight: 700; display: block; margin-bottom: 12px; }
+  .ttl { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4.5vw, 56px); font-weight: 300; line-height: 1.1; color: var(--c1); margin-bottom: 18px; }
+  .ttl em { font-style: italic; color: var(--c2); }
+  .txt { font-size: 16px; line-height: 1.9; color: var(--muted); font-weight: 300; }
+
+  /* About */
+  .about { padding: 110px 56px; background: #fff; overflow: hidden; }
+  .about-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-images { position: relative; height: 560px; }
+  .about-img-main {
+    position: absolute; width: 82%; height: 100%;
+    border-radius: 6px 90px 6px 6px; overflow: hidden;
+    box-shadow: 0 24px 56px rgba(0,0,0,.14);
+  }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img-secondary {
+    position: absolute; bottom: -32px; right: -20px;
+    width: 48%; height: 42%; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0,0,0,.18); border: 5px solid #fff;
+  }
+  .about-img-secondary img { width: 100%; height: 100%; object-fit: cover; }
+  .about-stats { display: flex; gap: 36px; margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(0,0,0,.07); }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 300; color: var(--c2); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: .08em; margin-top: 4px; }
+
+  /* Rooms */
+  .rooms { padding: 110px 56px; background: var(--c3); }
+  .rooms-header {
+    max-width: 1280px; margin: 0 auto 56px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .rooms-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1280px; margin: 0 auto; }
+  .room-card { background: #fff; border-radius: 16px; overflow: hidden; transition: transform .4s ease, box-shadow .4s ease; }
+  .room-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,.13); }
+  .room-img { position: relative; height: 240px; overflow: hidden; }
+  .room-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .room-card:hover .room-img img { transform: scale(1.07); }
+  .room-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 20px;
+    opacity: 0; transition: opacity .4s;
+  }
+  .room-card:hover .room-overlay { opacity: 1; }
+  .room-cta {
+    color: #fff; font-size: 13px; font-weight: 700;
+    text-decoration: none; background: var(--c2);
+    padding: 8px 18px; border-radius: 20px; letter-spacing: .04em;
+  }
+  .room-body { padding: 24px; }
+  .room-name { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; color: var(--c1); margin-bottom: 8px; }
+  .room-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+  .room-link { color: var(--c2); font-size: 13px; font-weight: 700; text-decoration: none; letter-spacing: .04em; transition: opacity .3s; }
+  .room-link:hover { opacity: .7; }
+  .room-price {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--c2); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 20px; letter-spacing: .04em;
+  }
+  .loc-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .loc-list li { font-size: 14px; color: var(--muted); padding-left: 18px; position: relative; }
+  .loc-list li::before { content: "→"; position: absolute; left: 0; color: var(--c2); }
+  .btn-outline {
+    display: inline-block; padding: 13px 30px;
+    border: 2px solid var(--c2); color: var(--c2); border-radius: 30px;
+    text-decoration: none; font-size: 13px; font-weight: 700;
+    letter-spacing: .04em; transition: all .3s;
+  }
+  .btn-outline:hover { background: var(--c2); color: #fff; transform: translateY(-2px); }
+
+  /* Gallery */
+  .gallery { padding: 110px 56px; background: #fff; }
+  .gallery-inner { max-width: 1280px; margin: 0 auto; }
+  .gallery-header { text-align: center; margin-bottom: 52px; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 260px 260px; gap: 12px;
+  }
+  .gallery-item { overflow: hidden; border-radius: 8px; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  /* Restaurant */
+  .restaurant { padding: 110px 56px; background: var(--c3); }
+  .restaurant-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+  .restaurant-img { height: 480px; border-radius: 6px 6px 80px 6px; overflow: hidden; box-shadow: 0 24px 56px rgba(0,0,0,.12); }
+  .restaurant-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Contact */
+  .contact { padding: 110px 56px; background: var(--c1); color: #fff; }
+  .contact-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start; }
+  .contact-text .ttl { color: #fff; }
+  .contact-text .txt { color: rgba(255,255,255,.5); }
+  .contact-text .lbl { color: rgba(212,184,150,.8); }
+  .contact-rows { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .crow { display: flex; align-items: flex-start; gap: 16px; color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.5; }
+  .cicon { width: 46px; height: 46px; background: rgba(255,255,255,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .crow strong { color: #fff; }
+  .crow span { font-size: 13px; opacity: .6; display: block; }
+  .crow a { color: rgba(255,255,255,.75); }
+  .contact-form { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: #fff; margin-bottom: 4px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.4); font-weight: 600; }
+  .form-input { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: #fff; padding: 13px 16px; font-family: 'Nunito Sans', sans-serif; font-size: 14px; outline: none; transition: border-color .3s; width: 100%; resize: vertical; }
+  .form-input:focus { border-color: var(--c2); }
+  .form-input::placeholder { color: rgba(255,255,255,.2); }
+  .form-submit { background: var(--c2); color: #fff; border: none; border-radius: 32px; padding: 16px; font-family: 'Nunito Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: .04em; transition: all .3s; margin-top: 4px; }
+  .form-submit:hover { opacity: .85; box-shadow: 0 10px 28px rgba(0,0,0,.3); transform: translateY(-1px); }
+
+  /* Footer */
+  footer { background: #0F0E0B; padding: 48px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; text-decoration: none; }
+  .footer-logo em { font-style: italic; color: var(--c2); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,.25); text-align: center; line-height: 1.9; }
+  .footer-credit { font-size: 12px; color: rgba(255,255,255,.25); }
+  .footer-credit a { color: var(--c2); text-decoration: none; }
+
+  /* Animations */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .d1 { transition-delay: .12s; } .d2 { transition-delay: .24s; } .d3 { transition-delay: .36s; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 24px; }
+    .about { padding: 72px 24px; } .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-images { height: 340px; } .about-img-secondary { display: none; }
+    .rooms { padding: 72px 24px; } .rooms-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .gallery { padding: 72px 24px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 2; height: 240px; }
+    .gallery-item { height: 200px; }
+    .restaurant { padding: 72px 24px; } .restaurant-inner { grid-template-columns: 1fr; gap: 36px; }
+    .restaurant-img { height: 280px; }
+    .contact { padding: 72px 24px; } .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .contact-form { padding: 28px; } .form-row { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    .strip-item { padding: 12px 16px; border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-badge">Demo — Zuccala Studio</div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Hotel <em>Ricaroka Hotel</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">Chi siamo</a></li>
+    <li><a href="#camere">Camere</a></li>
+    <li><a href="#gallery">Galleria</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <a href="#contatti" class="nav-cta">Prenota ora</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Ricaroka Hotel</div>
+    <h1 class="hero-title">Hotel<br><em>Ricaroka Hotel</em></h1>
+    <p class="hero-slogan">— per farvi sentire a casa</p>
+    <div class="hero-actions">
+      <a href="#contatti" class="btn-primary">Prenota ora</a>
+      <a href="#about" class="btn-ghost">Scopri di più ↓</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item">📶 Wi-Fi gratuito</div>
+  <div class="strip-item">💆 Spa & Wellness</div>
+  <div class="strip-item">🍽️ Ristorante</div>
+  <div class="strip-item">☕ Colazione inclusa</div>
+  <div class="strip-item">🅿️ Parcheggio</div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-images reveal">
+      <div class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=80" alt="Ricaroka Hotel" loading="lazy">
+      </div>
+      <div class="about-img-secondary">
+        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="dettaglio" loading="lazy">
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="lbl reveal">Chi siamo</span>
+      <h2 class="ttl reveal d1">Benvenuti al<br><em>Ricaroka Hotel</em></h2>
+      <p class="txt reveal d2">Nel cuore di Albenga, città romana ricca di storia, noi di Ricaroka vi accogliamo in un'oasi di eleganza dove il blu del mare incontra il verde delle montagne, abbinata al comfort delle nostre camere e servizi</p>
+      <p class="txt reveal d2" style="margin-top:14px">📍 Via dei Mille 68, 76</p>
+      <p class="txt reveal d2" style="margin-top:6px">📞 +393282914387</p>
+      <ul class="loc-list reveal d3"><li>Nel cuore di albenga</li><li>Nel centro della</li></ul>
+      <div class="about-stats reveal d3">
+        <div class="stat"><span class="stat-num">3★</span><span class="stat-label">Stelle</span></div>
+        <div class="stat"><span class="stat-num">1</span><span class="stat-label">Tipologie di camera</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Soddisfazione</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="camere">
+  <div class="rooms-header">
+    <div>
+      <span class="lbl reveal">Le nostre camere</span>
+      <h2 class="ttl reveal d1" style="margin-bottom:0">Comfort per <em>ogni</em> esigenza</h2>
+    </div>
+    <a href="#contatti" class="btn-outline reveal">Richiedi disponibilità →</a>
+  </div>
+  <div class="rooms-grid">
+      <div class="room-card reveal" style="transition-delay:0.00s">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Camere Deluxe con opportunità di prenotare SPA privata" loading="lazy">
+          <div class="room-overlay"><a href="#contatti" class="room-cta">Prenota ora →</a></div>
+          
+        </div>
+        <div class="room-body">
+          <h3 class="room-name">Camere Deluxe con opportunità di prenotare SPA privata</h3>
+          <p class="room-desc">Le nostre nuovissimecamere Deluxesono un abbraccio dicomfort, con un'area benesseread uso esclusivo e serviziomezza pensioneper regalare momenti di purorelax.</p>
+          <a href="#contatti" class="room-link">Scopri di più →</a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <span class="lbl reveal">Galleria</span>
+      <h2 class="ttl reveal d1">Immagini che <em>parlano</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" style="transition-delay:0.0s"><img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80" alt="Gallery 1" loading="lazy"></div>
+      <div class="gallery-item reveal" style="transition-delay:0.1s"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80" alt="Gallery 2" loading="lazy"></div>
+      <div class="gallery-item reveal" style="transition-delay:0.2s"><img src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=800&q=80" alt="Gallery 3" loading="lazy"></div>
+      <div class="gallery-item reveal" style="transition-delay:0.3s"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80" alt="Gallery 4" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="restaurant">
+  <div class="restaurant-inner">
+    <div class="restaurant-img reveal">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Il nostro ristorante" loading="lazy">
+    </div>
+    <div class="restaurant-text">
+      <span class="lbl reveal">Il nostro ristorante</span>
+      <h2 class="ttl reveal d1">La cucina<br>del <em>territorio</em></h2>
+      <p class="txt reveal d2">Il nostro ristorante propone i sapori autentici della cucina locale, con ingredienti freschi e stagionali. Un'esperienza gastronomica che completa il vostro soggiorno.</p>
+      <a href="#contatti" class="btn-outline reveal d3">Prenota un tavolo →</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <span class="lbl reveal">Contatti &amp; Prenotazioni</span>
+      <h2 class="ttl reveal d1">Siamo qui<br>per <em>voi</em></h2>
+      <p class="txt reveal d2">Contattateci per disponibilità e informazioni. Rispondiamo sempre entro poche ore.</p>
+      <div class="contact-rows reveal d2">
+        <div class="crow"><div class="cicon">📞</div><div><strong>+393282914387</strong><br><span>Disponibili tutti i giorni</span></div></div>
+        <div class="crow"><div class="cicon">📍</div><div><strong>Via dei Mille 68, 76</strong><br><span>Facilmente raggiungibile</span></div></div>
+        <div class="crow"><div class="cicon">🌐</div><div><a href="https://www.ricaroka.it/index.htm" style="color:rgba(255,255,255,.75)">https://www.ricaroka.it/index.htm</a><br><span>Sito ufficiale</span></div></div>
+      </div>
+    </div>
+    <form class="contact-form reveal d1" onsubmit="return false">
+      <div class="form-title">Richiedi disponibilità</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nome</label><input class="form-input" type="text" placeholder="Il vostro nome"></div>
+        <div class="form-group"><label class="form-label">Cognome</label><input class="form-input" type="text" placeholder="Cognome"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="vostra@email.com"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Arrivo</label><input class="form-input" type="date"></div>
+        <div class="form-group"><label class="form-label">Partenza</label><input class="form-input" type="date"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Messaggio</label><textarea class="form-input" rows="3" placeholder="Note o richieste speciali..."></textarea></div>
+      <button class="form-submit">Invia Richiesta →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">Hotel <em>Ricaroka Hotel</em></a>
+  <div class="footer-copy">Via dei Mille 68, 76<br>+393282914387<br>© 2025 Ricaroka Hotel. Tutti i diritti riservati.</div>
+  <div class="footer-credit">Sito realizzato da <a href="mailto:ZuccalaStudio@gmail.com">Zuccala Studio</a></div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const heroBg = document.getElementById('hero-bg');
+  window.addEventListener('scroll', () => {
+    heroBg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }, { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
